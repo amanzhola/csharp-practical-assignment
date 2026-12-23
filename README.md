@@ -168,13 +168,13 @@ Skills:
 | Repository | GitHub repository creation | Completed |
 | Git configuration | Local Git environment | Completed |
 | Branch structure | main, dev, and initial setup branch | Created |
-| Documentation | README and original assignment | In progress |
-| Solution setup | .NET solution and projects | Not started |
+| Documentation | README, assignment, design decisions and integration plan | Prepared; review pending |
+| Solution setup | .NET solution and four projects | Local build verified |
 | Task 1 | Employee Management | Not started |
 | Task 2 | Order Processing | Not started |
 | Task 3 | Async REST API Data Fetching | Not started |
-| Unit tests | Automated testing | Not started |
-| CI | GitHub Actions | Not started |
+| Unit tests | xUnit infrastructure | 1 template test passed; business tests pending |
+| CI | GitHub Actions | Configuration prepared; first run pending |
 | Code review | Mentor feedback | Pending |
 | Final release | Merge dev into main | Pending |
 
@@ -188,12 +188,16 @@ Skills:
 | Terminal | Windows PowerShell 5.1 |
 | Git | 2.53.0.windows.1 |
 | Installed .NET SDK | 11.0.101 |
-| Target framework | To be selected during solution setup |
-| C# language | C# 6–10 knowledge required |
+| Target framework | net10.0 |
+| Local runtime | 10.0.16 |
+| C# language | 10.0 (assignment knowledge level: C# 6–10) |
 | Version control | Git |
 | Repository hosting | GitHub |
-| Testing framework | xUnit (planned) |
-| CI | GitHub Actions (planned) |
+| Testing framework | xUnit 2.9.3 |
+| VSTest adapter | 3.1.4 |
+| Microsoft.NET.Test.Sdk | 17.14.1 |
+| coverlet.collector | 6.0.4 |
+| CI | GitHub Actions; first run pending |
 
 ### Technologies
 
@@ -208,7 +212,7 @@ Skills:
 - Stopwatch
 - Interfaces
 - Constructor dependency injection
-- xUnit (planned)
+- xUnit 2.9.3
 
 No SQL Server, local database, or API key is required.
 
@@ -256,13 +260,15 @@ csharp-practical-assignment/
 |       |-- AsyncApiFetching/
 |       `-- CSharpPracticalAssignment.Tests.csproj
 |
+|-- Directory.Build.props
+|-- global.json
 |-- .editorconfig
 |-- .gitignore
 |-- CSharpPracticalAssignment.sln
 `-- README.md
 ```
 
-This is the planned structure. Projects and additional documentation will be created during implementation.
+The solution, three console projects, test project and configuration files have been created. The Models, Data, Interfaces, Services and task-specific test directories shown above are planned for implementation. The test project currently contains UnitTest1.cs.
 
 ## Design Decisions and Assumptions
 
@@ -284,7 +290,7 @@ The following decisions are planned and will be validated during implementation:
 
 The proposed order discount rule is 10% for a subtotal greater than or equal to 1,000.
 
-Final implementation decisions and assumptions will be documented as development progresses.
+Final implementation decisions and assumptions will be documented as development progresses. See [Design Decisions](docs/DESIGN_DECISIONS.md) and [Future Integration Plan](docs/INTEGRATION_PLAN.md).
 
 ## Development Workflow
 
@@ -415,7 +421,8 @@ After the initial repository setup, all implementation changes must be introduce
 ### Prerequisites
 
 - Git
-- Compatible .NET SDK
+- .NET SDK 11.0.101 (or a compatible patch selected by global.json)
+- .NET 10 runtime
 - Internet access for Task 3
 - A compatible C# development environment
 
@@ -477,11 +484,11 @@ dotnet run --project src/AsyncApiFetching
 dotnet test
 ```
 
-Note: Build, run, and test commands are planned for the final solution structure. They will become available after the solution and corresponding projects have been created.
+These commands have been verified locally on the initial setup branch. They become available on dev after the setup pull request is merged. Each console application currently prints Hello, World!; task implementation is pending.
 
 ## Testing Strategy
 
-Automated tests are planned using xUnit.
+The xUnit 2.9.3 infrastructure is operational. One empty template test passed locally on 2026-12-23. This confirms test discovery and execution only; business-logic tests are still planned.
 
 ### Employee Management
 
@@ -519,13 +526,13 @@ Automated tests are planned using xUnit.
 
 ### Continuous Integration
 
-GitHub Actions is planned to automate:
+GitHub Actions is configured to automate:
 
 - Dependency restoration.
 - Solution compilation.
 - Automated test execution.
 
-CI configuration will be added during initial solution setup.
+The workflow targets pushes and pull requests to dev and main. The first remote CI run is pending.
 
 ## Evaluation Criteria
 
@@ -617,6 +624,6 @@ Future integration is optional and is not part of the original mentor assignment
 
 ## Project Status
 
-Initial repository and documentation setup — work in progress.
+Initial solution setup — local restore, Release build, test execution and all three console launches verified on 2026-12-23. Pull request, CI verification and mentor approval are pending.
 
-The three assignment implementations, automated tests, and future integration have not been completed yet.
+The three assignment implementations, business-logic tests and future integration have not been completed yet.
