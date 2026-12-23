@@ -1,4 +1,4 @@
-﻿# Design Decisions
+# Design Decisions
 
 ## 1. Purpose
 
@@ -293,4 +293,3 @@ not the assignment business logic.
   and main, and pushes to those branches.
 
 Remote CI verification and mentor approval are pending.
-
