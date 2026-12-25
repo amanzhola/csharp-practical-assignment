@@ -1,0 +1,40 @@
+﻿name: .NET CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          global-json-file: global.json
+
+      - name: Display .NET environment
+        run: dotnet --info
+
+      - name: Restore dependencies
+        run: dotnet restore CSharpPracticalAssignment.sln
+
+      - name: Build solution
+        run: dotnet build CSharpPracticalAssignment.sln --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test CSharpPracticalAssignment.sln --configuration Release --no-build --no-restore
